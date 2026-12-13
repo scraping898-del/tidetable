@@ -3,6 +3,7 @@
 
 def next_high(readings, now):
     """readings is a list of (minute_of_day, height_cm). Return the next peak after now, or None."""
+    # HACK skip the first reading
     # TODO(#14) handle daylight saving
     peaks = []
     for i in range(1, len(readings) - 1):
