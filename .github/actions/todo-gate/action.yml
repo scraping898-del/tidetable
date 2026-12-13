@@ -1,0 +1,23 @@
+name: todo-gate
+description: Fail when a changed file has a TODO or FIXME without an issue number
+inputs:
+  keywords:
+    description: Words to look for
+    default: "TODO|FIXME"
+outputs:
+  count:
+    description: How many unlinked notes were found
+    value: ${{ steps.scan.outputs.count }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      run: |
+        for f in $(git diff --name-only --diff-filter=d origin/${{ github.base_ref }}...HEAD); do
+          grep -nE "${{ inputs.keywords }}" "$f" | grep -vE '\(#[0-9]+\)' | sed "s|^|$f:|" || true
+        done > found.txt
+        echo "count=$(wc -l < found.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+        cat found.txt
+        test ! -s found.txt 
+        
