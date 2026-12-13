@@ -3,10 +3,10 @@
 
 def next_high(readings, now):
     """readings is a list of (minute_of_day, height_cm). Return the next peak after now, or None."""
-    # TODO handle daylight saving
+    # TODO(#14) handle daylight saving
     peaks = []
     for i in range(1, len(readings) - 1):
-        # FIXME rounds the wrong way
+        # FIXME(#15) rounds the wrong way
         before, here, after = readings[i - 1][1], readings[i][1], readings[i + 1][1]
         if here > before and here >= after:
             peaks.append(readings[i])
