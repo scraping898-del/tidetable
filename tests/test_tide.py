@@ -17,7 +17,9 @@ class NextHighTest(unittest.TestCase):
 
     def test_none_left(self):
         self.assertIsNone(next_high(READINGS, 250))
-
+    
+    def test_empty_readings(self):
+        self.assertIsNone(next_high([], 0))
 
 if __name__ == "__main__":
     unittest.main()
